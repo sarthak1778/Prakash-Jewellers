@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prakash Jewellers – Jewellery for Precious Moments | Sasaram, Bihar</title>
+  <meta name="description" content="Prakash Jewellers, Sasaram — a family-owned jewellery house since 1987. Gold, diamond, silver & gemstone jewellery, custom designs and expert gem crafting. Jewellery for Precious Moments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C97E;
+      --gold-pale:   #F5E9C8;
+      --black:       #0A0A0A;
+      --off-black:   #141414;
+      --charcoal:    #1E1E1E;
+      --white:       #FAFAFA;
+      --ivory:       #F7F2E8;
+      --text-dim:    #888;
+
+      --ff-display:  'Cormorant Garamond', Georgia, serif;
+      --ff-ui:       'Montserrat', sans-serif;
+
+      --nav-h:       72px;
+      --section-gap: 100px;
+      --r:           2px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img  { display: block; max-width: 100%; }
+    a    { text-decoration: none; color: inherit; }
+    ul   { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    body {
+      font-family: var(--ff-ui);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+    /* ─── UTILITY ────────────────────────────────────────────── */
+    .gold     { color: var(--gold); }
+    .section  { padding: var(--section-gap) 0; }
+    .container{ max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .divider  { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 20px; }
+    .tag      { font-family: var(--ff-ui); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
+    .h-display{ font-family: var(--ff-display); font-weight: 300; line-height: 1.1; }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 14px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--ff-ui);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      transition: background .25s, color .25s;
+    }
+    .btn-gold:hover { background: var(--gold); color: var(--black); }
+
+    .btn-solid {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--ff-ui);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: background .25s;
+    }
+    .btn-solid:hover { background: var(--gold-light); }
+
+    /* WhatsApp button (inline, used across CTAs) */
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px;
+      background: #25D366;
+      color: #07261a;
+      font-family: var(--ff-ui);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: background .25s, transform .25s;
+    }
+    .btn-wa:hover { background: #1ebe5b; transform: translateY(-2px); }
+    .btn-wa svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-wa.small { padding: 11px 22px; font-size: 10px; letter-spacing: 2px; }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      transition: background .35s, box-shadow .35s;
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,10,.96);
+      box-shadow: 0 1px 0 rgba(201,168,76,.25);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    .nav-logo span { font-weight: 600; }
+    .nav-links {
+      display: flex; gap: 28px;
+    }
+    .nav-links a {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--white); opacity: .85;
+      transition: opacity .2s, color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold); transform: scaleX(0);
+      transition: transform .25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); opacity: 1; }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px; padding: 6px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--gold); transition: transform .3s, opacity .3s;
+    }
+
+    .nav-mobile {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: var(--off-black);
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--ff-display); font-size: 28px; color: var(--white);
+      letter-spacing: 2px; transition: color .2s;
+    }
+    .nav-mobile a:hover { color: var(--gold); }
+    .nav-close {
+      position: absolute; top: 24px; right: 24px;
+      font-size: 28px; color: var(--gold); cursor: pointer;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    #home {
+      height: 100vh; min-height: 640px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 60%, rgba(201,168,76,.08) 0%, transparent 70%),
+        linear-gradient(180deg, #0A0A0A 0%, #141414 50%, #0A0A0A 100%);
+    }
+    /* SVG ornament layer */
+    .hero-ornament {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 24px; }
+    .hero-eyebrow {
+      font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px; display: block;
+    }
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 13px; letter-spacing: 1.5px; color: var(--text-dim);
+      margin-bottom: 48px; line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--text-dim); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 48px; background: linear-gradient(var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+    /* ─── MARQUEE ────────────────────────────────────────────── */
+    .marquee-strip {
+      border-top: 1px solid rgba(201,168,76,.2);
+      border-bottom: 1px solid rgba(201,168,76,.2);
+      padding: 16px 0;
+      overflow: hidden;
+      background: var(--off-black);
+    }
+    .marquee-track {
+      display: flex; gap: 48px;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+      flex-shrink: 0; display: flex; align-items: center; gap: 16px;
+    }
+    .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ─── ABOUT ──────────────────────────────────────────────── */
+    #about { background: var(--off-black); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      width: 100%; aspect-ratio: 4/5;
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,.2);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-frame::before {
+      content: '';
+      position: absolute; inset: 12px;
+      border: 1px solid rgba(201,168,76,.15);
+      pointer-events: none;
+    }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--black);
+    }
+    .about-badge strong { font-family: var(--ff-display); font-size: 36px; font-weight: 600; line-height:1; }
+    .about-badge span   { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+    .about-text h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300; line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .about-text p {
+      font-size: 14px; line-height: 1.9; color: rgba(255,255,255,.65);
+      margin-bottom: 20px;
+    }
+    .about-stats {
+      display: flex; gap: 40px; margin-top: 40px; padding-top: 40px;
+      border-top: 1px solid rgba(201,168,76,.2);
+    }
+    .stat-item strong {
+      display: block;
+      font-family: var(--ff-display); font-size: 40px; font-weight: 300; color: var(--gold);
+      line-height: 1;
+    }
+    .stat-item span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); }
+
+    /* ─── PRODUCTS ───────────────────────────────────────────── */
+    #products { background: var(--black); }
+    .section-head { text-align: center; margin-bottom: 60px; }
+    .section-head h2 {
+      font-family: var(--ff-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300;
+      margin-bottom: 16px;
+    }
+    .section-head p { font-size: 14px; color: var(--text-dim); max-width: 480px; margin: 0 auto; line-height: 1.8; }
+
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .product-card {
+      background: var(--charcoal);
+      overflow: hidden; position: relative;
+      transition: transform .35s;
+    }
+    .product-card:hover { z-index: 2; transform: scale(1.02); }
+    .product-card.wide { grid-column: span 2; }
+
+    .product-visual {
+      aspect-ratio: 1/1; background: var(--off-black);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .product-card.wide .product-visual { aspect-ratio: 2/1; }
+
+    .product-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(10,10,10,.85) 0%, transparent 55%);
+      opacity: 0; transition: opacity .35s;
+    }
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-cta {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(10px);
+      opacity: 0; transition: opacity .35s, transform .35s;
+      white-space: nowrap;
+    }
+    .product-card:hover .product-cta { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .product-info { padding: 24px; }
+    .product-info h3 {
+      font-family: var(--ff-display); font-size: 22px; font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .product-info p { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+
+    /* jewelry SVG placeholders */
+    .jewel-svg { opacity: .75; }
+
+    /* ─── GALLERY ────────────────────────────────────────────── */
+    #gallery { background: var(--off-black); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 4px;
+    }
+    .gallery-item {
+      overflow: hidden; background: var(--charcoal);
+      position: relative; cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+
+    .gallery-thumb {
+      width: 100%; height: 100%; min-height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .5s;
+    }
+    .gallery-item:hover .gallery-thumb { transform: scale(1.05); }
+    .gallery-caption {
+      position: absolute; inset: 0;
+      background: rgba(10,10,10,.6);
+      display: flex; align-items: flex-end; padding: 20px;
+      opacity: 0; transition: opacity .35s;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+    .gallery-caption span {
+      font-family: var(--ff-display); font-size: 18px; color: var(--white);
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────────── */
+    #testimonials { background: var(--black); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testi-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,.12);
+      padding: 40px 32px;
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"';
+      font-family: var(--ff-display); font-size: 80px; line-height: 1;
+      color: var(--gold); opacity: .25;
+      position: absolute; top: 16px; left: 24px;
+    }
+    .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 20px; letter-spacing: 3px; }
+    .testi-card p {
+      font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.7);
+      margin-bottom: 28px; font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--off-black);
+      border: 1px solid rgba(201,168,76,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-display); font-size: 18px; color: var(--gold);
+    }
+    .testi-name strong { display: block; font-size: 13px; font-weight: 600; }
+    .testi-name span   { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    #contact { background: var(--off-black); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; align-items: start; }
+
+    .contact-info h2 {
+      font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 44px); font-weight: 300;
+      margin-bottom: 24px; line-height: 1.2;
+    }
+    .contact-info p { font-size: 14px; color: var(--text-dim); line-height: 1.9; margin-bottom: 40px; }
+    .contact-items { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; gap: 20px; align-items: flex-start; }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+    }
+    .contact-item-text strong { display: block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .contact-item-text span   { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.7; }
+    .contact-item-text a      { transition: color .2s; }
+    .contact-item-text a:hover { color: var(--gold); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,.2);
+      color: var(--white);
+      padding: 14px 16px;
+      font-family: var(--ff-ui); font-size: 14px;
+      outline: none;
+      transition: border-color .25s;
+      appearance: none;
+    }
+    .form-group select { cursor: pointer; }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-submit { margin-top: 8px; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(201,168,76,.15);
+      padding: 60px 0 30px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand p {
+      font-size: 13px; color: var(--text-dim); line-height: 1.8; margin: 20px 0 28px;
+    }
+    .footer-social { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,.25);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 14px;
+      transition: background .2s;
+    }
+    .social-link:hover { background: var(--gold); color: var(--black); }
+
+    .footer-col h4 {
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a {
+      font-size: 13px; color: var(--text-dim); transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--text-dim); }
+
+    /* ─── WHATSAPP ───────────────────────────────────────────── */
+    .whatsapp-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 900;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.55); }
+    .whatsapp-fab svg { width: 26px; height: 26px; }
+
+    /* ─── LIGHTBOX ───────────────────────────────────────────── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.92);
+      display: none; align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 28px;
+      font-size: 32px; color: var(--gold); cursor: pointer;
+    }
+    .lightbox-inner {
+      max-width: 700px; width: 90%;
+      text-align: center;
+    }
+    .lightbox-inner svg { width: 100%; height: auto; }
+
+    /* ─── NOTIFICATION TOAST ─────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 100px; right: 28px; z-index: 999;
+      background: var(--charcoal); border-left: 3px solid var(--gold);
+      padding: 16px 24px; font-size: 13px;
+      transform: translateX(120%); transition: transform .35s;
+      max-width: 320px;
+    }
+    .toast.show { transform: translateX(0); }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── EXPERTISE ──────────────────────────────────────────── */
+    #expertise { background: var(--off-black); }
+    .expertise-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .expertise-cards { display: flex; flex-direction: column; gap: 24px; }
+    .expertise-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,.14);
+      padding: 32px;
+      display: flex; gap: 22px; align-items: flex-start;
+      transition: border-color .3s, transform .3s;
+    }
+    .expertise-card:hover { border-color: rgba(201,168,76,.4); transform: translateY(-3px); }
+    .expertise-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,.35);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+    }
+    .expertise-card h3 {
+      font-family: var(--ff-display); font-size: 24px; font-weight: 400; margin-bottom: 10px;
+    }
+    .expertise-card p { font-size: 13.5px; line-height: 1.8; color: rgba(255,255,255,.65); }
+    .expertise-intro h2 {
+      font-family: var(--ff-display); font-size: clamp(32px, 4vw, 50px); font-weight: 300;
+      line-height: 1.15; margin-bottom: 24px;
+    }
+    .expertise-intro p {
+      font-size: 14px; line-height: 1.9; color: rgba(255,255,255,.65); margin-bottom: 20px;
+    }
+
+    /* ─── WHY CHOOSE ─────────────────────────────────────────── */
+    #why { background: var(--black); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .why-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,.12);
+      padding: 40px 32px;
+      text-align: center;
+      transition: border-color .3s, transform .3s;
+    }
+    .why-card:hover { border-color: rgba(201,168,76,.4); transform: translateY(-4px); }
+    .why-icon {
+      width: 60px; height: 60px; margin: 0 auto 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.35);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+    }
+    .why-card h3 {
+      font-family: var(--ff-display); font-size: 22px; font-weight: 400; margin-bottom: 12px;
+    }
+    .why-card p { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,.6); }
+
+    /* ─── MAP ────────────────────────────────────────────────── */
+    .map-wrap { margin-top: 48px; }
+    .map-wrap h3 {
+      font-family: var(--ff-display); font-size: 24px; font-weight: 400; margin-bottom: 16px;
+    }
+    .map-placeholder {
+      width: 100%; aspect-ratio: 16/7; min-height: 240px;
+      border: 1px solid rgba(201,168,76,.25);
+      background:
+        repeating-linear-gradient(45deg, rgba(201,168,76,.03) 0 12px, transparent 12px 24px),
+        var(--charcoal);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 14px; color: var(--text-dim);
+      position: relative; overflow: hidden;
+    }
+    .map-placeholder svg { width: 40px; height: 40px; color: var(--gold); opacity: .8; }
+    .map-placeholder strong { font-size: 13px; letter-spacing: 1.5px; color: rgba(255,255,255,.8); }
+    .map-placeholder span { font-size: 12px; max-width: 360px; line-height: 1.7; padding: 0 16px; }
+    .map-placeholder .map-embed { width: 100%; height: 100%; border: 0; }
+
+    /* gallery upload-ready hint */
+    .gallery-note {
+      text-align: center; margin-top: 28px;
+      font-size: 12px; letter-spacing: 1px; color: var(--text-dim);
+    }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+    @media (max-width: 1024px) {
+      .expertise-grid { grid-template-columns: 1fr; gap: 40px; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-card.wide { grid-column: span 2; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(5) { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      :root { --section-gap: 70px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { max-width: 340px; margin: 0 auto; }
+      .products-grid { grid-template-columns: 1fr; }
+      .product-card.wide { grid-column: span 1; }
+      .product-card.wide .product-visual { aspect-ratio: 4/3; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-stats { gap: 24px; flex-wrap: wrap; }
+    }
+    @media (max-width: 500px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <div class="nav-logo">Prakash <span>Jewellers</span></div>
+    <ul class="nav-links">
+      <li><a href="#home"         class="active">Home</a></li>
+      <li><a href="#about"                      >About</a></li>
+      <li><a href="#products"                   >Collections</a></li>
+      <li><a href="#expertise"                  >Expertise</a></li>
+      <li><a href="#why"                        >Why Us</a></li>
+      <li><a href="#gallery"                    >Gallery</a></li>
+      <li><a href="#contact"                    >Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="nav-mobile" id="mobileMenu">
+  <span class="nav-close" id="menuClose">✕</span>
+  <a href="#home"      onclick="closeMobile()">Home</a>
+  <a href="#about"     onclick="closeMobile()">About</a>
+  <a href="#products"  onclick="closeMobile()">Collections</a>
+  <a href="#expertise" onclick="closeMobile()">Expertise</a>
+  <a href="#why"       onclick="closeMobile()">Why Us</a>
+  <a href="#gallery"   onclick="closeMobile()">Gallery</a>
+  <a href="#contact"   onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament">
+    <!-- Decorative mandala / filigree SVG -->
+    <svg viewBox="0 0 600 600" width="600" height="600" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.08;pointer-events:none;">
+      <circle cx="300" cy="300" r="280" stroke="#C9A84C" stroke-width="0.5"/>
+      <circle cx="300" cy="300" r="240" stroke="#C9A84C" stroke-width="0.5"/>
+      <circle cx="300" cy="300" r="180" stroke="#C9A84C" stroke-width="0.5"/>
+      <circle cx="300" cy="300" r="120" stroke="#C9A84C" stroke-width="0.5"/>
+      <circle cx="300" cy="300" r="60"  stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="20"  y1="300" x2="580" y2="300" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="300" y1="20"  x2="300" y2="580" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="100" y1="100" x2="500" y2="500" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="500" y1="100" x2="100" y2="500" stroke="#C9A84C" stroke-width="0.5"/>
+      <!-- petals -->
+      <path d="M300 60 Q340 180 300 300 Q260 180 300 60Z" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+      <path d="M300 540 Q340 420 300 300 Q260 420 300 540Z" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+      <path d="M60 300 Q180 340 300 300 Q180 260 60 300Z" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+      <path d="M540 300 Q420 340 300 300 Q420 260 540 300Z" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+      <!-- diamonds at 45 deg -->
+      <polygon points="300,140 340,300 300,460 260,300" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+      <polygon points="140,300 300,260 460,300 300,340" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Est. 1987 · Sasaram, Bihar</span>
+    <h1 class="hero-title">Jewellery for<br><em>Precious Moments</em></h1>
+    <p class="hero-sub">A family-owned jewellery house since 1987 — gold, diamond, silver and gemstone<br>creations, handcrafted in the heart of Sasaram with love and trust.</p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-solid">Explore Collections</a>
+      <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27d%20like%20to%20enquire%20about%20your%20jewellery." target="_blank" rel="noopener" class="btn-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z\"/><path d=\"M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.401 5.608L0 24l6.545-1.371A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.126-1.446l-.367-.218-3.836.804.815-3.741-.239-.384A9.818 9.818 0 012.182 12C2.182 6.568 6.568 2.182 12 2.182S21.818 6.568 21.818 12 17.432 21.818 12 21.818z\"/></svg>
+        Enquire on WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ───────────────────────────────────────────────── -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><span class="marquee-dot"></span>Gold Chains &amp; Rings</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Diamond Jewellery</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bridal Jewellery</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Earrings &amp; Bangles</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Silver Jewellery</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Gem Stones</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Custom Designs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Trusted Since 1987</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Gold Chains &amp; Rings</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Diamond Jewellery</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bridal Jewellery</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Earrings &amp; Bangles</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Silver Jewellery</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Gem Stones</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Custom Designs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Trusted Since 1987</span>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─────────────────────────────────────────────────── -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-in">
+        <div class="about-frame">
+          <!-- Decorative jewellery illustration -->
+          <svg viewBox="0 0 320 400" width="280" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg">
+            <!-- Necklace outline -->
+            <ellipse cx="160" cy="150" rx="110" ry="60" stroke="#C9A84C" stroke-width="1" stroke-dasharray="4 3"/>
+            <!-- pendant chain -->
+            <line x1="160" y1="210" x2="160" y2="270" stroke="#C9A84C" stroke-width="1"/>
+            <!-- pendant diamond -->
+            <polygon points="160,265 180,295 160,325 140,295" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.08)"/>
+            <line x1="140" y1="295" x2="180" y2="295" stroke="#C9A84C" stroke-width="0.8"/>
+            <line x1="160" y1="265" x2="160" y2="325" stroke="#C9A84C" stroke-width="0.8"/>
+            <!-- small gems on chain -->
+            <circle cx="100" cy="140" r="5" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.15)"/>
+            <circle cx="130" cy="120" r="4" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.15)"/>
+            <circle cx="160" cy="114" r="5" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.15)"/>
+            <circle cx="190" cy="120" r="4" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.15)"/>
+            <circle cx="220" cy="140" r="5" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.15)"/>
+            <!-- earring left -->
+            <circle cx="60" cy="170" r="10" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.08)"/>
+            <line x1="60" y1="180" x2="60" y2="210" stroke="#E8C97E" stroke-width="0.8"/>
+            <polygon points="60,208 70,228 60,248 50,228" stroke="#E8C97E" stroke-width="1" fill="none"/>
+            <!-- earring right -->
+            <circle cx="260" cy="170" r="10" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.08)"/>
+            <line x1="260" y1="180" x2="260" y2="210" stroke="#E8C97E" stroke-width="0.8"/>
+            <polygon points="260,208 270,228 260,248 250,228" stroke="#E8C97E" stroke-width="1" fill="none"/>
+            <!-- decorative ring at bottom -->
+            <circle cx="160" cy="370" r="30" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+            <circle cx="160" cy="370" r="22" stroke="#C9A84C" stroke-width="0.5" fill="none"/>
+            <circle cx="160" cy="345" r="7"  stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+          </svg>
+          <div class="about-badge">
+            <strong>1987</strong>
+            <span>Since</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <span class="tag">Our Story</span>
+        <h2 class="h-display">A family legacy<br>since <em style="color:var(--gold)">1987</em></h2>
+        <p>Founded in 1987 by Shri Prakash Jouhari, Prakash Jewellers began as a small family goldsmith's shop in the bustling Navratan Bazaar of Sasaram, Bihar. What started as one craftsman's passion has grown into a name the families of Sasaram have trusted for generations.</p>
+        <p>Today the business is still run by the same family — and every piece that leaves our workshop reflects the values we were built on: honest craftsmanship, fair dealing, and jewellery made for the most precious moments of your life.</p>
+        <a href="#contact" class="btn-gold" style="margin-top:8px">Visit Our Showroom</a>
+        <div class="about-stats">
+          <div class="stat-item"><strong>1987</strong><span>Established</span></div>
+          <div class="stat-item"><strong>3</strong><span>Generations</span></div>
+          <div class="stat-item"><strong>100%</strong><span>Family Owned</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ──────────────────────────────────────────────── -->
+<section id="products" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="tag">Our Collections</span>
+      <div class="divider"></div>
+      <h2 class="h-display">Jewellery for Every<br>Precious Moment</h2>
+      <p>From gold chains and rings to diamond, silver and gemstone jewellery — explore our collections and enquire on WhatsApp for pricing and availability.</p>
+    </div>
+    <div class="products-grid">
+
+      <!-- Card 1 – wide -->
+      <div class="product-card wide fade-in" data-gallery="bridal">
+        <div class="product-visual">
+          <svg viewBox="0 0 500 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg" style="opacity:.6">
+            <!-- Bridal necklace set illustration -->
+            <ellipse cx="250" cy="95" rx="150" ry="55" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+            <ellipse cx="250" cy="95" rx="120" ry="40" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" fill="none"/>
+            <!-- gems on outer -->
+            <circle cx="110" cy="90"  r="7" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+            <circle cx="150" cy="60"  r="6" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+            <circle cx="200" cy="45"  r="7" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+            <circle cx="250" cy="42"  r="8" stroke="#E8C97E" stroke-width="1.5" fill="rgba(232,201,126,.25)"/>
+            <circle cx="300" cy="45"  r="7" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+            <circle cx="350" cy="60"  r="6" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+            <circle cx="390" cy="90"  r="7" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+            <!-- pendant -->
+            <line x1="250" y1="150" x2="250" y2="195" stroke="#C9A84C" stroke-width="1"/>
+            <polygon points="250,192 275,218 250,244 225,218" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.1)"/>
+            <circle cx="250" cy="218" r="8" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.2)"/>
+          </svg>
+          <div class="product-overlay"></div>
+          <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27m%20interested%20in%20your%20Gold%20Chains." target="_blank" rel="noopener" class="btn-gold product-cta">Enquire on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <span class="tag">Gold</span>
+          <h3>Gold Chains</h3>
+          <p>Elegant gold chains in a range of weights and patterns — for daily wear, gifting, and special occasions.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card fade-in">
+        <div class="product-visual">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg" style="opacity:.65">
+            <!-- Diamond ring -->
+            <ellipse cx="120" cy="175" rx="55" ry="18" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+            <line x1="65" y1="175" x2="65" y2="135" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="175" y1="175" x2="175" y2="135" stroke="#C9A84C" stroke-width="1.2"/>
+            <ellipse cx="120" cy="135" rx="55" ry="18" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.06)"/>
+            <!-- diamond on top -->
+            <polygon points="120,65 150,100 120,135 90,100" stroke="#E8C97E" stroke-width="1.5" fill="rgba(232,201,126,.15)"/>
+            <line x1="90" y1="100" x2="150" y2="100" stroke="#E8C97E" stroke-width="0.8"/>
+            <line x1="120" y1="65"  x2="120" y2="135" stroke="#E8C97E" stroke-width="0.8"/>
+            <line x1="90" y1="100" x2="120" y2="65"  stroke="#E8C97E" stroke-width="0.5"/>
+            <line x1="150" y1="100" x2="120" y2="65"  stroke="#E8C97E" stroke-width="0.5"/>
+            <line x1="90" y1="100" x2="120" y2="135" stroke="#E8C97E" stroke-width="0.5"/>
+            <line x1="150" y1="100" x2="120" y2="135" stroke="#E8C97E" stroke-width="0.5"/>
+          </svg>
+          <div class="product-overlay"></div>
+          <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27m%20interested%20in%20your%20Gold%20Rings." target="_blank" rel="noopener" class="btn-gold product-cta">Enquire on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <span class="tag">Gold</span>
+          <h3>Gold Rings</h3>
+          <p>Classic and contemporary gold rings, plain or stone-set, crafted to suit every finger and occasion.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card fade-in">
+        <div class="product-visual">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg" style="opacity:.65">
+            <!-- Bangles stack -->
+            <ellipse cx="120" cy="120" rx="75" ry="28" stroke="#C9A84C" stroke-width="2" fill="none"/>
+            <ellipse cx="120" cy="140" rx="75" ry="28" stroke="#E8C97E" stroke-width="1.5" fill="none"/>
+            <ellipse cx="120" cy="158" rx="75" ry="28" stroke="#C9A84C" stroke-width="1" fill="none"/>
+            <ellipse cx="120" cy="173" rx="75" ry="28" stroke="#E8C97E" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+            <!-- gems on top bangle -->
+            <circle cx="75"  cy="108" r="5" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.3)"/>
+            <circle cx="100" cy="96"  r="4" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.3)"/>
+            <circle cx="120" cy="93"  r="5" stroke="#E8C97E" stroke-width="1.5" fill="rgba(232,201,126,.3)"/>
+            <circle cx="140" cy="96"  r="4" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.3)"/>
+            <circle cx="165" cy="108" r="5" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.3)"/>
+          </svg>
+          <div class="product-overlay"></div>
+          <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27m%20interested%20in%20your%20Bangles." target="_blank" rel="noopener" class="btn-gold product-cta">Enquire on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <span class="tag">Classic</span>
+          <h3>Bangles</h3>
+          <p>Handcrafted bangles and kadas — from plain gold to intricate stone-set designs for every occasion.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="product-card fade-in">
+        <div class="product-visual">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg" style="opacity:.65">
+            <!-- Earrings pair -->
+            <!-- Left -->
+            <circle cx="80"  cy="80" r="28" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.06)"/>
+            <circle cx="80"  cy="80" r="16" stroke="#E8C97E" stroke-width="0.8" fill="rgba(232,201,126,.12)"/>
+            <circle cx="80"  cy="80" r="6"  stroke="#E8C97E" stroke-width="1.2" fill="rgba(232,201,126,.35)"/>
+            <line x1="80" y1="108" x2="80" y2="130" stroke="#C9A84C" stroke-width="1"/>
+            <polygon points="80,128 94,152 80,176 66,152" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.1)"/>
+            <!-- Right -->
+            <circle cx="160" cy="80" r="28" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.06)"/>
+            <circle cx="160" cy="80" r="16" stroke="#E8C97E" stroke-width="0.8" fill="rgba(232,201,126,.12)"/>
+            <circle cx="160" cy="80" r="6"  stroke="#E8C97E" stroke-width="1.2" fill="rgba(232,201,126,.35)"/>
+            <line x1="160" y1="108" x2="160" y2="130" stroke="#C9A84C" stroke-width="1"/>
+            <polygon points="160,128 174,152 160,176 146,152" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.1)"/>
+          </svg>
+          <div class="product-overlay"></div>
+          <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27m%20interested%20in%20your%20Earrings." target="_blank" rel="noopener" class="btn-gold product-cta">Enquire on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <span class="tag">Everyday</span>
+          <h3>Earrings</h3>
+          <p>From simple studs to statement jhumkas — curated in gold, diamond, and coloured gemstones.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="product-card fade-in">
+        <div class="product-visual">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg" style="opacity:.65">
+            <!-- Temple pendant -->
+            <rect x="95" y="40" width="50" height="80" rx="4" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.06)"/>
+            <!-- gopuram peaks -->
+            <polygon points="95,40 120,15 145,40" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.1)"/>
+            <polygon points="100,40 120,22 140,40" stroke="#E8C97E" stroke-width="0.8" fill="none"/>
+            <!-- deity silhouette -->
+            <circle cx="120" cy="75" r="12" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.12)"/>
+            <line x1="120" y1="87" x2="120" y2="110" stroke="#E8C97E" stroke-width="1"/>
+            <!-- chain -->
+            <path d="M95 50 Q60 90 70 150" stroke="#C9A84C" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+            <path d="M145 50 Q180 90 170 150" stroke="#C9A84C" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+            <!-- drops -->
+            <line x1="103" y1="120" x2="103" y2="150" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="120" y1="120" x2="120" y2="160" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="137" y1="120" x2="137" y2="150" stroke="#C9A84C" stroke-width="1"/>
+            <ellipse cx="103" cy="153" rx="5" ry="8" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.15)"/>
+            <ellipse cx="120" cy="163" rx="5" ry="8" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.2)"/>
+            <ellipse cx="137" cy="153" rx="5" ry="8" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.15)"/>
+          </svg>
+          <div class="product-overlay"></div>
+          <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27m%20interested%20in%20your%20Silver%20Jewellery." target="_blank" rel="noopener" class="btn-gold product-cta">Enquire on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <span class="tag">Silver</span>
+          <h3>Silver Jewellery</h3>
+          <p>Fine silver jewellery, payals, and gifting pieces — beautifully crafted and elegantly finished.</p>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="product-card fade-in">
+        <div class="product-visual">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg" style="opacity:.65">
+            <!-- Custom design compass rose -->
+            <circle cx="120" cy="120" r="70" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="2 4"/>
+            <polygon points="120,60 130,110 120,170 110,110" stroke="#E8C97E" stroke-width="1.2" fill="rgba(232,201,126,.08)"/>
+            <polygon points="60,120 110,110 170,120 110,130" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.08)"/>
+            <circle cx="120" cy="120" r="20" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.12)"/>
+            <circle cx="120" cy="120" r="8"  stroke="#E8C97E" stroke-width="1.5" fill="rgba(232,201,126,.3)"/>
+            <!-- tiny diamonds at 8 points -->
+            <polygon points="120,56 124,64 120,72 116,64" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,.2)"/>
+            <polygon points="120,168 124,176 120,184 116,176" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,.2)"/>
+            <polygon points="56,120 64,124 72,120 64,116" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,.2)"/>
+            <polygon points="168,120 176,124 184,120 176,116" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,.2)"/>
+          </svg>
+          <div class="product-overlay"></div>
+          <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27m%20interested%20in%20your%20Diamond%20Jewellery." target="_blank" rel="noopener" class="btn-gold product-cta">Enquire on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <span class="tag">Diamond</span>
+          <h3>Diamond Jewellery</h3>
+          <p>Expertly set diamond rings, pendants, and sets — showcasing our in-house diamond work and finishing.</p>
+        </div>
+      </div>
+
+      <!-- Card 7 – Gem Stones -->
+      <div class="product-card fade-in">
+        <div class="product-visual">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="jewel-svg" style="opacity:.7">
+            <!-- Emerald-cut gemstone -->
+            <polygon points="120,55 175,90 160,170 80,170 65,90" stroke="#E8C97E" stroke-width="1.5" fill="rgba(232,201,126,.12)"/>
+            <polygon points="120,55 150,95 90,95" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.18)"/>
+            <line x1="65" y1="90" x2="175" y2="90" stroke="#E8C97E" stroke-width="0.8"/>
+            <line x1="90" y1="95" x2="80" y2="170" stroke="#C9A84C" stroke-width="0.6"/>
+            <line x1="150" y1="95" x2="160" y2="170" stroke="#C9A84C" stroke-width="0.6"/>
+            <line x1="120" y1="95" x2="120" y2="170" stroke="#C9A84C" stroke-width="0.6"/>
+            <line x1="90" y1="95" x2="160" y2="170" stroke="#C9A84C" stroke-width="0.4"/>
+            <line x1="150" y1="95" x2="80" y2="170" stroke="#C9A84C" stroke-width="0.4"/>
+            <!-- side accent gems -->
+            <polygon points="40,120 52,135 40,150 28,135" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+            <polygon points="200,120 212,135 200,150 188,135" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.2)"/>
+          </svg>
+          <div class="product-overlay"></div>
+          <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27m%20interested%20in%20your%20Gem%20Stones." target="_blank" rel="noopener" class="btn-gold product-cta">Enquire on WhatsApp</a>
+        </div>
+        <div class="product-info">
+          <span class="tag">Natural</span>
+          <h3>Gem Stones</h3>
+          <p>Carefully sourced and crafted gemstones — set to order or supplied loose, with expert guidance on every choice.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERTISE ──────────────────────────────────────────────── -->
+<section id="expertise" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="tag">Our Craft</span>
+      <div class="divider"></div>
+      <h2 class="h-display">Diamond Work &amp;<br>Gemstone Expertise</h2>
+      <p>Decades of hands-on craftsmanship in diamond setting and gem crafting — the heart of what makes Prakash Jewellers special.</p>
+    </div>
+    <div class="expertise-grid">
+      <div class="expertise-intro fade-in">
+        <h2 class="h-display">Mastery passed down<br>through generations</h2>
+        <p>Since 1987, our family has specialised in fine diamond work and the art of gem crafting. Every diamond is hand-selected and precisely set, and every gemstone is cut and polished to bring out its natural brilliance.</p>
+        <p>From bridal jewellery to one-of-a-kind custom designs, our craftsmen work closely with you — combining traditional skill with a keen eye for detail to create pieces meant to be treasured for a lifetime.</p>
+        <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27d%20like%20to%20discuss%20a%20custom%20design%20or%20gem%20work." target="_blank" rel="noopener" class="btn-wa" style="margin-top:8px">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.401 5.608L0 24l6.545-1.371A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.126-1.446l-.367-.218-3.836.804.815-3.741-.239-.384A9.818 9.818 0 012.182 12C2.182 6.568 6.568 2.182 12 2.182S21.818 6.568 21.818 12 17.432 21.818 12 21.818z"/></svg>
+          Discuss Your Design
+        </a>
+      </div>
+      <div class="expertise-cards fade-in">
+        <div class="expertise-card">
+          <div class="expertise-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8 9l2-6"/><path d="m12 21 4-12-2-6"/></svg>
+          </div>
+          <div>
+            <h3>Diamond Work</h3>
+            <p>Precision diamond selection and setting — solitaires, pavé, and intricate bridal work, finished to sparkle from every angle.</p>
+          </div>
+        </div>
+        <div class="expertise-card">
+          <div class="expertise-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="12 2 19 8 16 21 8 21 5 8"/><path d="M5 8h14"/><path d="m9 8 3 13 3-13"/></svg>
+          </div>
+          <div>
+            <h3>Gem Crafting</h3>
+            <p>Hand-cutting and polishing of natural gemstones, with honest guidance on quality, colour, and clarity for every piece.</p>
+          </div>
+        </div>
+        <div class="expertise-card">
+          <div class="expertise-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <div>
+            <h3>Custom Jewellery Designs</h3>
+            <p>Bring us your idea, photo, or heirloom — our craftsmen design and create bespoke jewellery made just for you.</p>
+          </div>
+        </div>
+        <div class="expertise-card">
+          <div class="expertise-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2 9 7l-6 .9 4.5 4.2L6 18l6-3 6 3-1.5-5.9L21 7.9 15 7z"/></svg>
+          </div>
+          <div>
+            <h3>Bridal Jewellery</h3>
+            <p>Complete bridal sets crafted for your most precious day — necklaces, earrings, bangles, and matching pieces.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE ─────────────────────────────────────────────── -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="tag">The Prakash Promise</span>
+      <div class="divider"></div>
+      <h2 class="h-display">Why Choose<br>Prakash Jewellers</h2>
+      <p>A family name the people of Sasaram have trusted since 1987 — built on craftsmanship, transparency, and genuine care.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>Trusted Since 1987</h3>
+        <p>Nearly four decades serving the families of Sasaram, Bihar — a name passed down and trusted across generations.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2 9 7l-6 .9 4.5 4.2L6 18l6-3 6 3-1.5-5.9L21 7.9 15 7z"/></svg>
+        </div>
+        <h3>Family Owned &amp; Run</h3>
+        <p>Run personally by the Jouhari family — you deal directly with the people who craft and stand behind every piece.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3>Transparent Pricing</h3>
+        <p>Honest, fair pricing with no hidden charges — clear information on gold, diamonds, and gemstones before you buy.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/></svg>
+        </div>
+        <h3>In-House Craftsmanship</h3>
+        <p>Skilled artisans handle diamond setting and gem crafting in-house, ensuring quality at every stage.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <h3>Custom Designs</h3>
+        <p>From bridal sets to one-of-a-kind pieces, we design and create jewellery tailored exactly to your wishes.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Easy WhatsApp Enquiries</h3>
+        <p>Browse from anywhere and enquire instantly on WhatsApp — quick replies on pricing, availability, and designs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ────────────────────────────────────────────────── -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="tag">Visual Showcase</span>
+      <div class="divider"></div>
+      <h2 class="h-display">A Glimpse of<br>Our Jewellery</h2>
+      <p>A preview of our craft. Real photographs of our gold, diamond, silver, and gemstone jewellery will be showcased here soon.</p>
+    </div>
+    <div class="gallery-grid">
+
+      <div class="gallery-item fade-in" onclick="openLightbox('bridal')">
+        <div class="gallery-thumb">
+          <!-- PHOTO-READY: replace the <svg> placeholder below with <img src="images/your-photo.jpg" alt="Bridal jewellery set" /> -->
+          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="background:var(--charcoal)">
+            <rect width="400" height="400" fill="#1a1400"/>
+            <!-- ornate bridal frame fill -->
+            <circle cx="200" cy="200" r="160" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="6 4"/>
+            <circle cx="200" cy="200" r="120" stroke="#C9A84C" stroke-width="0.5"/>
+            <!-- large pendant design -->
+            <polygon points="200,80 250,160 200,240 150,160" stroke="#E8C97E" stroke-width="1.5" fill="rgba(232,201,126,.12)"/>
+            <circle cx="200" cy="160" r="28" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.15)"/>
+            <circle cx="200" cy="160" r="14" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.25)"/>
+            <circle cx="200" cy="160" r="6"  fill="#C9A84C"/>
+            <!-- drops -->
+            <line x1="160" y1="240" x2="140" y2="300" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="200" y1="240" x2="200" y2="310" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="240" y1="240" x2="260" y2="300" stroke="#C9A84C" stroke-width="1"/>
+            <ellipse cx="140" cy="306" rx="8" ry="12" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.2)"/>
+            <ellipse cx="200" cy="316" rx="8" ry="12" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.25)"/>
+            <ellipse cx="260" cy="306" rx="8" ry="12" stroke="#E8C97E" stroke-width="1" fill="rgba(232,201,126,.2)"/>
+            <text x="200" y="376" text-anchor="middle" fill="rgba(201,168,76,.6)" font-size="11" letter-spacing="3" font-family="Montserrat,sans-serif">BRIDAL SET</text>
+          </svg>
+        </div>
+        <div class="gallery-caption"><span>Bridal Jewellery Set</span></div>
+      </div>
+
+      <div class="gallery-item fade-in" onclick="openLightbox('ring')">
+        <div class="gallery-thumb">
+          <!-- PHOTO-READY: replace the <svg> placeholder below with <img src="images/your-photo.jpg" alt="Diamond ring" /> -->
+          <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="background:var(--charcoal)">
+            <rect width="220" height="180" fill="#120f00"/>
+            <ellipse cx="110" cy="130" rx="50" ry="16" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="60" y1="130" x2="60" y2="100" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="160" y1="130" x2="160" y2="100" stroke="#C9A84C" stroke-width="1.2"/>
+            <ellipse cx="110" cy="100" rx="50" ry="16" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.06)"/>
+            <polygon points="110,35 138,72 110,100 82,72" stroke="#E8C97E" stroke-width="1.5" fill="rgba(232,201,126,.18)"/>
+            <line x1="82" y1="72" x2="138" y2="72" stroke="#E8C97E" stroke-width="0.8"/>
+            <line x1="110" y1="35" x2="110" y2="100" stroke="#E8C97E" stroke-width="0.8"/>
+            <text x="110" y="165" text-anchor="middle" fill="rgba(201,168,76,.6)" font-size="9" letter-spacing="3" font-family="Montserrat,sans-serif">DIAMOND RING</text>
+          </svg>
+        </div>
+        <div class="gallery-caption"><span>Diamond Ring</span></div>
+      </div>
+
+      <div class="gallery-item fade-in" onclick="openLightbox('bangle')">
+        <div class="gallery-thumb">
+          <!-- PHOTO-READY: replace the <svg> placeholder below with <img src="images/your-photo.jpg" alt="Gold bangles" /> -->
+          <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="background:var(--charcoal)">
+            <rect width="220" height="180" fill="#110e00"/>
+            <ellipse cx="110" cy="90" rx="65" ry="24" stroke="#C9A84C" stroke-width="2" fill="none"/>
+            <ellipse cx="110" cy="108" rx="65" ry="24" stroke="#E8C97E" stroke-width="1.5" fill="none"/>
+            <ellipse cx="110" cy="124" rx="65" ry="24" stroke="#C9A84C" stroke-width="1" fill="none"/>
+            <circle cx="68"  cy="79" r="5" stroke="#E8C97E" fill="rgba(232,201,126,.3)" stroke-width="1"/>
+            <circle cx="93"  cy="67" r="4" stroke="#E8C97E" fill="rgba(232,201,126,.3)" stroke-width="1"/>
+            <circle cx="110" cy="66" r="6" stroke="#E8C97E" fill="rgba(232,201,126,.4)" stroke-width="1.5"/>
+            <circle cx="127" cy="67" r="4" stroke="#E8C97E" fill="rgba(232,201,126,.3)" stroke-width="1"/>
+            <circle cx="152" cy="79" r="5" stroke="#E8C97E" fill="rgba(232,201,126,.3)" stroke-width="1"/>
+            <text x="110" y="165" text-anchor="middle" fill="rgba(201,168,76,.6)" font-size="9" letter-spacing="3" font-family="Montserrat,sans-serif">GOLD BANGLES</text>
+          </svg>
+        </div>
+        <div class="gallery-caption"><span>Gold Bangles</span></div>
+      </div>
+
+      <div class="gallery-item fade-in" onclick="openLightbox('earring')">
+        <div class="gallery-thumb">
+          <!-- PHOTO-READY: replace the <svg> placeholder below with <img src="images/your-photo.jpg" alt="Gold earrings" /> -->
+          <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="background:var(--charcoal)">
+            <rect width="220" height="180" fill="#0f0c00"/>
+            <circle cx="75"  cy="65" r="28" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.06)"/>
+            <circle cx="75"  cy="65" r="16" stroke="#E8C97E" stroke-width="0.8" fill="rgba(232,201,126,.1)"/>
+            <circle cx="75"  cy="65" r="6"  stroke="#E8C97E" stroke-width="1.2" fill="rgba(232,201,126,.35)"/>
+            <line x1="75" y1="93" x2="75" y2="112" stroke="#C9A84C" stroke-width="1"/>
+            <polygon points="75,110 90,132 75,154 60,132" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.12)"/>
+            <circle cx="145" cy="65" r="28" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,.06)"/>
+            <circle cx="145" cy="65" r="16" stroke="#E8C97E" stroke-width="0.8" fill="rgba(232,201,126,.1)"/>
+            <circle cx="145" cy="65" r="6"  stroke="#E8C97E" stroke-width="1.2" fill="rgba(232,201,126,.35)"/>
+            <line x1="145" y1="93" x2="145" y2="112" stroke="#C9A84C" stroke-width="1"/>
+            <polygon points="145,110 160,132 145,154 130,132" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.12)"/>
+            <text x="110" y="172" text-anchor="middle" fill="rgba(201,168,76,.6)" font-size="9" letter-spacing="3" font-family="Montserrat,sans-serif">GOLD EARRINGS</text>
+          </svg>
+        </div>
+        <div class="gallery-caption"><span>Gold Earrings</span></div>
+      </div>
+
+      <div class="gallery-item fade-in" onclick="openLightbox('temple')">
+        <div class="gallery-thumb">
+          <!-- PHOTO-READY: replace the <svg> placeholder below with <img src="images/your-photo.jpg" alt="Gemstone necklace" /> -->
+          <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="background:var(--charcoal)">
+            <rect width="400" height="200" fill="#110d00"/>
+            <!-- full temple necklace panorama -->
+            <ellipse cx="200" cy="90" rx="150" ry="50" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+            <ellipse cx="200" cy="90" rx="120" ry="38" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 3" fill="none"/>
+            <!-- gems -->
+            <circle cx="70"  cy="87" r="6" stroke="#C9A84C" fill="rgba(201,168,76,.2)" stroke-width="1"/>
+            <circle cx="110" cy="56" r="5" stroke="#C9A84C" fill="rgba(201,168,76,.2)" stroke-width="1"/>
+            <circle cx="160" cy="44" r="6" stroke="#E8C97E" fill="rgba(232,201,126,.25)" stroke-width="1"/>
+            <circle cx="200" cy="42" r="8" stroke="#E8C97E" fill="rgba(232,201,126,.3)" stroke-width="1.5"/>
+            <circle cx="240" cy="44" r="6" stroke="#E8C97E" fill="rgba(232,201,126,.25)" stroke-width="1"/>
+            <circle cx="290" cy="56" r="5" stroke="#C9A84C" fill="rgba(201,168,76,.2)" stroke-width="1"/>
+            <circle cx="330" cy="87" r="6" stroke="#C9A84C" fill="rgba(201,168,76,.2)" stroke-width="1"/>
+            <!-- pendant -->
+            <line x1="200" y1="140" x2="200" y2="160" stroke="#C9A84C" stroke-width="1"/>
+            <rect x="183" y="158" width="34" height="28" rx="2" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,.08)"/>
+            <polygon points="183,158 200,144 217,158" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,.15)"/>
+            <text x="200" y="186" text-anchor="middle" fill="rgba(201,168,76,.6)" font-size="9" letter-spacing="3" font-family="Montserrat,sans-serif">GEMSTONE NECKLACE</text>
+          </svg>
+        </div>
+        <div class="gallery-caption"><span>Gemstone Necklace</span></div>
+      </div>
+
+    </div>
+    <p class="gallery-note fade-in">Photo gallery coming soon — real images of our jewellery will be added here.</p>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ──────────────────────────────────────────── -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="tag">Client Stories</span>
+      <div class="divider"></div>
+      <h2 class="h-display">Words from<br>Our Families</h2>
+      <p>A few words from the families we are proud to serve. <em style="color:var(--text-dim);font-style:italic">(Placeholder reviews — to be replaced with real customer testimonials.)</em></p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p>We bought our daughter's complete bridal set from Prakash Jewellers and the quality was beyond our expectations. The diamond work was stunning and the family treated us with so much warmth.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div class="testi-name">
+            <strong>Anjali Kumari</strong>
+            <span>Sasaram · Bridal Customer</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p>I asked them to create a custom gemstone ring from an old family piece. They understood exactly what I wanted and the final design was perfect. Honest pricing and wonderful craftsmanship.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div class="testi-name">
+            <strong>Rajesh Gupta</strong>
+            <span>Sasaram · Custom Design</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p>Our family has been buying gold from Prakash Jewellers for years — chains, bangles, earrings. Fair prices, genuine quality, and people you can trust. Truly a name we rely on.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div class="testi-name">
+            <strong>Sunita Devi</strong>
+            <span>Sasaram · Loyal Customer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────────────── -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <span class="tag">Get In Touch</span>
+        <h2 class="h-display">Visit Our<br><em style="color:var(--gold)">Showroom</em></h2>
+        <p>Visit us at Navratan Bazaar, Sasaram, or send an enquiry and our family will personally help you find the perfect piece. Quick replies on WhatsApp.</p>
+        <a href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" class="btn-wa" style="margin-bottom:36px">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.401 5.608L0 24l6.545-1.371A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.126-1.446l-.367-.218-3.836.804.815-3.741-.239-.384A9.818 9.818 0 012.182 12C2.182 6.568 6.568 2.182 12 2.182S21.818 6.568 21.818 12 17.432 21.818 12 21.818z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-8-7.3-8-12a8 8 0 0116 0c0 4.7-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Showroom Address</strong>
+              <span>Navratan Bazaar, Sasaram,<br>Bihar 821115, India</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Phone &amp; WhatsApp</strong>
+              <span><a href="tel:+919334142662">+91 93341 42662</a><br><a href="https://wa.me/919334142662" target="_blank" rel="noopener">WhatsApp: +91 93341 42662</a></span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 9L2 4"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span><a href="mailto:prakashgemsofficial@gmail.com">prakashgemsofficial@gmail.com</a></span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Business Hours</strong>
+              <span>Monday – Saturday: 10:00 AM – 8:00 PM<br>Sunday: Closed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form fade-in" id="contactForm">
+        <div class="form-group">
+          <label for="fname">Name</label>
+          <input type="text" id="fname" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 9xxxx xxxxx" />
+        </div>
+        <div class="form-group">
+          <label for="category">Product Category</label>
+          <select id="category">
+            <option value="" disabled selected>Select a category</option>
+            <option>Gold Chains</option>
+            <option>Gold Rings</option>
+            <option>Earrings</option>
+            <option>Bangles</option>
+            <option>Silver Jewellery</option>
+            <option>Diamond Jewellery</option>
+            <option>Gem Stones</option>
+            <option>Bridal Jewellery</option>
+            <option>Custom Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about what you're looking for…"></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="btn-wa" onclick="submitForm()" type="button" style="width:100%;justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.401 5.608L0 24l6.545-1.371A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.126-1.446l-.367-.218-3.836.804.815-3.741-.239-.384A9.818 9.818 0 012.182 12C2.182 6.568 6.568 2.182 12 2.182S21.818 6.568 21.818 12 17.432 21.818 12 21.818z"/></svg>
+            Send Enquiry on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Maps placeholder — paste the embed iframe between the comments below to go live -->
+    <div class="map-wrap fade-in">
+      <h3>Find Us in Sasaram</h3>
+      <div class="map-placeholder" id="mapPlaceholder">
+        <!-- GOOGLE-MAPS-EMBED-START
+        <iframe class="map-embed" src="PASTE_GOOGLE_MAPS_EMBED_URL_HERE" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        GOOGLE-MAPS-EMBED-END -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-8-7.3-8-12a8 8 0 0116 0c0 4.7-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <strong>Navratan Bazaar, Sasaram, Bihar 821115</strong>
+        <span>Google Map will be embedded here. Replace this placeholder with the shop's Google Maps embed code when ready.</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=Navratan+Bazaar+Sasaram+Bihar+821115" target="_blank" rel="noopener" class="btn-gold small" style="margin-top:6px;">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:24px">Prakash <span>Jewellers</span></div>
+        <p style="color:var(--gold);margin:14px 0 4px;font-family:var(--ff-display);font-size:16px;font-style:italic">Jewellery for Precious Moments</p>
+        <p>A family-owned jewellery house in Navratan Bazaar, Sasaram, Bihar — trusted for fine gold, diamond, silver, and gemstone jewellery since 1987.</p>
+        <div class="footer-social">
+          <a class="social-link" href="#" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="social-link" href="#" aria-label="Facebook">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="social-link" href="#" aria-label="YouTube">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#products">Gold Chains</a></li>
+          <li><a href="#products">Gold Rings</a></li>
+          <li><a href="#products">Earrings</a></li>
+          <li><a href="#products">Bangles</a></li>
+          <li><a href="#products">Silver Jewellery</a></li>
+          <li><a href="#products">Diamond Jewellery</a></li>
+          <li><a href="#products">Gem Stones</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919334142662">+91 93341 42662</a></li>
+          <li><a href="https://wa.me/919334142662" target="_blank" rel="noopener">WhatsApp Enquiry</a></li>
+          <li><a href="mailto:prakashgemsofficial@gmail.com">prakashgemsofficial@gmail.com</a></li>
+          <li><a href="#contact">Navratan Bazaar, Sasaram</a></li>
+          <li><a href="#contact">Mon – Sat: 10 AM – 8 PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Prakash Jewellers. All rights reserved.</p>
+      <p style="color:var(--text-dim)">Crafted with ♥ in Sasaram, Bihar</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── WHATSAPP FAB ───────────────────────────────────────────── -->
+<a class="whatsapp-fab" href="https://wa.me/919334142662?text=Hello%20Prakash%20Jewellers!%20I%27d%20like%20to%20enquire%20about%20your%20jewellery." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.507 3.934 1.401 5.608L0 24l6.545-1.371A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.126-1.446l-.367-.218-3.836.804.815-3.741-.239-.384A9.818 9.818 0 012.182 12C2.182 6.568 6.568 2.182 12 2.182S21.818 6.568 21.818 12 17.432 21.818 12 21.818z"/>
+  </svg>
+</a>
+
+<!-- ─── TOAST ──────────────────────────────────────────────────── -->
+<div class="toast" id="toast">✓ Opening WhatsApp with your enquiry…</div>
+
+<!-- ─── LIGHTBOX ───────────────────────────────────────────────── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">✕</span>
+  <div class="lightbox-inner" id="lightboxInner" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- ─── SCRIPT ────────────────────────────────────────────────── -->
+<script>
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    // active link
+    const sections = ['home','about','products','gallery','testimonials','contact'];
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 120) current = id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  /* ── Mobile menu ── */
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('menuClose').addEventListener('click', closeMobile);
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  /* ── Fade-in observer ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  /* ── Form submit → opens WhatsApp with the enquiry pre-filled ── */
+  const WHATSAPP_NUMBER = '919334142662';
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const category = document.getElementById('category').value;
+    const message = document.getElementById('message').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    const text =
+      'Hello Prakash Jewellers! I would like to make an enquiry.\n\n' +
+      'Name: ' + name + '\n' +
+      'Phone: ' + phone + '\n' +
+      'Product Category: ' + (category || 'Not specified') + '\n' +
+      'Message: ' + (message || '-');
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text), '_blank');
+    showToast('✓ Opening WhatsApp with your enquiry…');
+    document.querySelectorAll('#contactForm input, #contactForm textarea, #contactForm select')
+      .forEach(el => el.value = '');
+  }
+
+  /* ── Toast ── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4500);
+  }
+
+  /* ── Lightbox ── */
+  const lightboxData = {
+    bridal:  document.querySelector('.gallery-item:nth-child(1) svg')?.outerHTML,
+    ring:    document.querySelector('.gallery-item:nth-child(2) svg')?.outerHTML,
+    bangle:  document.querySelector('.gallery-item:nth-child(3) svg')?.outerHTML,
+    earring: document.querySelector('.gallery-item:nth-child(4) svg')?.outerHTML,
+    temple:  document.querySelector('.gallery-item:nth-child(5) svg')?.outerHTML,
+  };
+  /* gallery keys retained: bridal, ring, bangle, earring, temple */
+  function openLightbox(key) {
+    const lb = document.getElementById('lightbox');
+    const inner = document.getElementById('lightboxInner');
+    if (lightboxData[key]) {
+      inner.innerHTML = lightboxData[key];
+      inner.querySelector('svg').setAttribute('width','100%');
+      inner.querySelector('svg').setAttribute('height','auto');
+    }
+    lb.classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
