@@ -1,0 +1,29 @@
+{
+  "name": "prakash-jewellers",
+  "version": "1.0.0",
+  "description": "Prakash Jewellers - Jewellery for Precious Moments | Sasaram, Bihar",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"No tests specified\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sarthak1778/Prakash-Jewellers.git"
+  },
+  "keywords": [
+    "jewellery",
+    "jewelry",
+    "gold",
+    "diamond",
+    "prakash-jewellers"
+  ],
+  "author": "Prakash Jewellers",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sarthak1778/Prakash-Jewellers/issues"
+  },
+  "homepage": "https://github.com/sarthak1778/Prakash-Jewellers#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
