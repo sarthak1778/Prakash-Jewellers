@@ -1,0 +1,24 @@
+{
+  "name": "prakash-jewellers",
+  "version": "1.0.0",
+  "description": "Prakash Jewellers website - A family-owned jewellery house since 1987",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sarthak1778/Prakash-Jewellers.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sarthak1778/Prakash-Jewellers/issues"
+  },
+  "homepage": "https://github.com/sarthak1778/Prakash-Jewellers#readme",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1",
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
