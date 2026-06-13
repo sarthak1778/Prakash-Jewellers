@@ -117,10 +117,19 @@
       width: 100%;
     }
     .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-family: var(--ff-display);
       font-size: 22px;
       letter-spacing: 2px;
       color: var(--gold);
+    }
+    .nav-logo img {
+      width: 40px;
+      height: auto;
+      display: block;
+      object-fit: contain;
     }
     .nav-logo span { font-weight: 600; }
     .nav-links {
@@ -652,7 +661,10 @@
 <!-- ─── NAV ─────────────────────────────────────────────────── -->
 <nav id="navbar">
   <div class="container nav-inner">
-    <div class="nav-logo">Prakash <span>Jewellers</span></div>
+    <div class="nav-logo">
+      <img src="LOGO.jpeg" alt="Prakash Jewellers logo" />
+      <span>Prakash Jewellers</span>
+    </div>
     <ul class="nav-links">
       <li><a href="#home"         class="active">Home</a></li>
       <li><a href="#about"                      >About</a></li>
